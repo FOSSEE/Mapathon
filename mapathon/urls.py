@@ -14,14 +14,16 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
-from django.conf.urls import url, include
+from django.urls import path, re_path, include
 from cms import views
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    #url('^$', include('cms.urls')),
-    url('^$', views.home, name='home'),
-    url('^(?P<permalink>.+)$', views.home, name='home')
+
+    # Home page
+    re_path(r'^$', views.home, name='home'),
+
+    # Other pages
+    re_path(r'^(?P<permalink>.+)$', views.home, name='home'),
 ]
