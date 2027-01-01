@@ -60,9 +60,9 @@ function topFunction() {
 function getTime() {
 
   var startalertTime = new Date();
-  startalertTime.setHours(01, 15, 0); // 01.30 am
+  startalertTime.setHours(1, 15, 0); // 01.30 am
   var endalertTime = new Date();
-  endalertTime.setHours(02, 00, 0); // 2.00 am
+  endalertTime.setHours(2, 0, 0); // 2.00 am
   var currentTime = new Date();
   var currentOffset = currentTime.getTimezoneOffset();
   var ISTOffset = 330; // IST offset UTC +5:30

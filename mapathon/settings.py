@@ -80,10 +80,10 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
         # Or path to database file if using sqlite3.
-        'NAME': DB_NAME_DEFAULT,
-        'USER': DB_USER_DEFAULT,
-        'PASSWORD': DB_PASS_DEFAULT,
-        'HOST': DB_HOST_DEFAULT,
+        'NAME': DEFAULT_DB_NAME,
+        'USER': DEFAULT_DB_USER,
+        'PASSWORD': DEFAULT_DB_PASSWORD,
+        'HOST': DEFAULT_DB_HOST,  # Empty for localhost through domain sockets or '
     }
 }
 
@@ -121,20 +121,20 @@ USE_L10N = True
 USE_TZ = True
 
 
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/2.1/howto/static-files/
+# URL used to access static files
 STATIC_URL = '/static/'
 
+# Location of existing static files
 STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, "static"),
-    '/../static/',
+    os.path.join(BASE_DIR, 'static'),
 ]
 
-#STATIC_ROOT = os.path.join(BASE_DIR, "static")
+# Destination where collectstatic copies all static files
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 MEDIA_ROOT = os.path.join(BASE_DIR)
 MEDIA_URL = "/"
-
+DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
 
 # Email Connection Settings
 EMAIL_HOST = EMAIL_HOST_SERVER
